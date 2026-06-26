@@ -4,20 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Apple Music Style Player</title>
-    <!-- Google Fonts & Icons の読み込み（本物のアイコンを使うため） -->
-    <link rel="preconnect" href="https://googleapis.com">
-    <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com/css2?family=SF+Pro+Display:wght@400;600;700&family=SF+Pro+Text:wght@400;500&display=swap" rel="stylesheet">
-    <link href="https://googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
-    
     <style>
-        /* 1. 画面全体の背景とフォント */
+        /* 画面全体の背景 */
         body {
             margin: 0;
             padding: 0;
             background: radial-gradient(circle at 50% 30%, #1c4d32 0%, #0d1a12 60%, #050a07 100%);
             color: #ffffff;
-            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -25,7 +19,7 @@
             overflow: hidden;
         }
 
-        /* 2. プレイヤーカード（すりガラス効果の強化） */
+        /* プレイヤーカード */
         .player-card {
             width: 310px;
             padding: 28px;
@@ -37,12 +31,11 @@
             border: 1px solid rgba(255, 255, 255, 0.05);
         }
 
-        /* 3. ジャケット（美しい光沢グラデーションと立体感） */
+        /* ジャケット（絵文字が真ん中に大きく表示されます） */
         .jacket-container {
             width: 250px;
             height: 250px;
             margin: 0 auto 28px;
-            position: relative;
         }
         .jacket {
             width: 100%;
@@ -53,21 +46,15 @@
             display: flex;
             justify-content: center;
             align-items: center;
+            font-size: 72px; /* 絵文字のサイズ */
             transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
-        /* 本物のApple Musicアイコン風の刻印 */
-        .jacket .material-icons-round {
-            font-size: 72px;
-            color: rgba(255, 255, 255, 0.9);
-            text-shadow: 0 4px 10px rgba(0,0,0,0.15);
-        }
-        /* 再生中のアニメーション効果 */
         .jacket.playing {
             transform: scale(1.04);
             box-shadow: 0 20px 45px rgba(56, 239, 125, 0.5);
         }
 
-        /* 4. 曲情報（Appleフォントに寄せた美しいタイポグラフィ） */
+        /* 曲情報 */
         .title {
             font-size: 22px;
             font-weight: 700;
@@ -86,7 +73,7 @@
             opacity: 0.9;
         }
 
-        /* 5. シークバー（細くスタイリッシュに最適化） */
+        /* シークバー */
         .progress-container {
             width: 100%;
             margin-bottom: 28px;
@@ -102,7 +89,6 @@
             cursor: pointer;
             margin: 0;
         }
-        /* ツマミ（シークバーを触った時だけ出すApple流デザイン） */
         .progress-bar::-webkit-slider-thumb {
             -webkit-appearance: none;
             appearance: none;
@@ -126,7 +112,7 @@
             padding: 0 2px;
         }
 
-        /* 6. コントロールボタン（本物のアイコンへ変換） */
+        /* コントロールボタン（絵文字ボタン用に調整） */
         .controls {
             display: flex;
             justify-content: space-between;
@@ -136,33 +122,26 @@
         .btn {
             background: none;
             border: none;
-            color: rgba(255, 255, 255, 0.9);
+            color: white;
+            font-size: 32px; /* 絵文字ボタンのサイズ */
             cursor: pointer;
             display: flex;
             justify-content: center;
             align-items: center;
             padding: 8px;
             border-radius: 50%;
-            transition: background 0.2s, transform 0.1s, color 0.2s;
-        }
-        .btn .material-icons-round {
-            font-size: 32px;
+            transition: transform 0.1s, background 0.2s;
         }
         .btn:hover {
-            color: #ffffff;
             background: rgba(255, 255, 255, 0.05);
         }
         .btn:active {
             transform: scale(0.92);
         }
         .play-btn {
-            color: #38ef7d;
-        }
-        .play-btn .material-icons-round {
-            font-size: 54px;
+            font-size: 54px; /* 再生ボタンを大きめに */
         }
         .play-btn:hover {
-            color: #5aff9b;
             background: rgba(56, 239, 125, 0.1);
         }
     </style>
@@ -170,14 +149,11 @@
 <body>
 
     <div class="player-card">
-        <!-- ジャケット（絵文字から美麗アイコンへ） -->
+        <!-- ジャケット（🌿に戻しました！） -->
         <div class="jacket-container">
-            <div class="jacket" id="jacket">
-                <span class="material-icons-round">music_note</span>
-            </div>
+            <div class="jacket" id="jacket">🌿</div>
         </div>
         
-        <!-- 曲情報（左寄せでApple Music公式アプリの配置を完全再現） -->
         <p class="title">Leisurely grassland</p>
         <p class="artist">Acoustic Breeze</p>
         
@@ -190,27 +166,19 @@
             </div>
         </div>
         
-        <!-- 操作ボタン（絵文字を完全廃止、滑らかなアイコンへ変更） -->
+        <!-- 操作ボタン（絵文字に戻しました！） -->
         <div class="controls">
-            <button class="btn" onclick="alert('前の曲へ')">
-                <span class="material-icons-round">skip_previous</span>
-            </button>
-            <button class="btn play-btn" id="playBtn" onclick="togglePlay()">
-                <span class="material-icons-round" id="playIcon">play_arrow</span>
-            </button>
-            <button class="btn" onclick="alert('次の曲へ')">
-                <span class="material-icons-round">skip_next</span>
-            </button>
+            <button class="btn" onclick="alert('前の曲へ')">⏮</button>
+            <button class="btn play-btn" id="playBtn" onclick="togglePlay()">▶️</button>
+            <button class="btn" onclick="alert('次の曲へ')">⏭</button>
         </div>
     </div>
 
-    <!-- あなたがアップロードしたbgm.mp3を再生 -->
     <audio id="myAudio" src="bgm.mp3"></audio>
 
     <script>
         const audio = document.getElementById('myAudio');
         const playBtn = document.getElementById('playBtn');
-        const playIcon = document.getElementById('playIcon');
         const jacket = document.getElementById('jacket');
         const progressBar = document.getElementById('progressBar');
         const currentTimeEl = document.getElementById('currentTime');
@@ -219,11 +187,11 @@
         function togglePlay() {
             if (audio.paused) {
                 audio.play();
-                playIcon.innerText = "pause"; // 一時停止アイコンに
+                playBtn.innerText = "⏸"; // 再生中は一時停止絵文字に
                 jacket.classList.add('playing');
             } else {
                 audio.pause();
-                playIcon.innerText = "play_arrow"; // 再生アイコンに
+                playBtn.innerText = "▶️"; // 停止中は再生絵文字に
                 jacket.classList.remove('playing');
             }
         }
@@ -240,7 +208,6 @@
                 progressBar.value = progress;
                 currentTimeEl.innerText = formatTime(audio.currentTime);
                 
-                // 再生されている割合に応じてシークバーの背景色を動的に変更
                 const color = `linear-gradient(90deg, #38ef7d ${progress}%, rgba(255,255,255,0.15) ${progress}%)`;
                 progressBar.style.background = color;
             }
